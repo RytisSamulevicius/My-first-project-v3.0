@@ -19,8 +19,37 @@ jobs:
           cmake -S . -B build -A x64 -DCMAKE_BUILD_TYPE=Release
           cmake --build build --config Release
 
+      - name: Patikrinti Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup --yes --no-progress
+          }
+
+          if (-not (Test-Path $iscc)) {
+            throw "Inno Setup nerastas."
+          }
+
+      - name: Sukurti Setup.exe
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          & $iscc Setup.iss
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Setup.exe sukurti nepavyko."
+          }
+
       - name: Issaugoti Windows programa
         uses: actions/upload-artifact@v4
         with:
           name: programa-windows-x64
           path: build/Release/programa.exe
+
+      - name: Issaugoti diegimo faila
+        uses: actions/upload-artifact@v4
+        with:
+          name: Setup-Windows-x64
+          path: Setup.exe
