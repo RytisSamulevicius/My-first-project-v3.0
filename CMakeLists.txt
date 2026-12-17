@@ -12,3 +12,7 @@ add_executable(programa
     studentas.cpp
     zmogus.cpp
 )
+
+if(WIN32)
+    target_sources(programa PRIVATE programa.rc)
+endif()
