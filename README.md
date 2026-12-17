@@ -1,3 +1,15 @@
+<img width="236" height="212" alt="image" src="https://github.com/user-attachments/assets/c70284a2-d80d-4690-ae14-0d6eab3ce7b7" />
+
+<img width="355" height="87" alt="image" src="https://github.com/user-attachments/assets/fc2991f3-e888-4ccc-84ae-08d6d8114fc9" />
+
+<img width="872" height="242" alt="image" src="https://github.com/user-attachments/assets/af5c7c8a-e51d-4778-b14b-059c4a357b04" />
+
+<img width="1096" height="632" alt="image" src="https://github.com/user-attachments/assets/14ec83fc-aab2-4edb-9851-685206150a38" />
+
+<img width="1102" height="632" alt="image" src="https://github.com/user-attachments/assets/1367040e-de35-46fa-83aa-960d77b523d6" />
+
+<img width="602" height="232" alt="image" src="https://github.com/user-attachments/assets/8042774f-44af-4a60-95b1-fbd4956f95e4" />
+
 # Studentų rezultatų apdorojimo programa
 
 ## V0.1 – pradinė programos versija
