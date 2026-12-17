@@ -1,16 +1,113 @@
+## Programos diegimas ir naudojimas (v3.0)
+
+### 1. Programos diegimo failo atsisiuntimas
+
+Programos diegimo failą `Setup.exe` galima atsisiųsti iš GitHub repozitorijos **Releases** skilties. Pasirenkamas naujausias `v3.0` leidimas ir atsisiunčiamas prie jo pridėtas `Setup.exe` failas.
+
+### 2. Programos įdiegimas
+
+Paleidus `Setup.exe`, Windows paprašys administratoriaus leidimo. Patvirtinus leidimą, programa bus įdiegta į šį katalogą:
+
+`C:\Program Files\VU\Rytis-Samulevicius`
+
+Diegimo metu sukuriamos programos nuorodos darbalaukyje ir Windows Start meniu.
+
+### 3. Programos nuoroda darbalaukyje
+
+Įdiegus programą, darbalaukyje sukuriama nuoroda `Rytis-Samulevicius`. Paspaudus ją galima paleisti programą.
+
+**1 nuotrauka – programos nuoroda Windows darbalaukyje.**
+
 <img width="236" height="212" alt="image" src="https://github.com/user-attachments/assets/c70284a2-d80d-4690-ae14-0d6eab3ce7b7" />
+
+### 4. Programos paleidimas per Windows Start meniu
+
+Programą taip pat galima rasti Windows Start meniu. Atidarius visų programų sąrašą, pasirenkamas aplankas `VU`, o jame – `Rytis-Samulevicius`.
+
+**2 nuotrauka – programos nuoroda Windows Start meniu.**
 
 <img width="355" height="87" alt="image" src="https://github.com/user-attachments/assets/fc2991f3-e888-4ccc-84ae-08d6d8114fc9" />
 
+### 5. Programos failų aplankas
+
+Programa įdiegiama į `C:\Program Files\VU\Rytis-Samulevicius` katalogą. Jame yra vykdomasis programos failas `programa.exe`.
+
+**3 nuotrauka – įdiegtos programos aplankas su vykdomuoju failu.**
+
 <img width="872" height="242" alt="image" src="https://github.com/user-attachments/assets/af5c7c8a-e51d-4778-b14b-059c4a357b04" />
+
+### 6. Programos paleidimas
+
+Paleidus programą atidaromas komandų eilutės langas (terminalas), kuriame pateikiamas pagrindinis programos meniu. Programos valdymas vykdomas įvedant pasirinkimų numerius.
+
+**4 nuotrauka – paleista programa terminalo lange.**
 
 <img width="1096" height="632" alt="image" src="https://github.com/user-attachments/assets/14ec83fc-aab2-4edb-9851-685206150a38" />
 
+### 7. Studentų generavimas
+
+Pasirinkus studentų generavimo funkciją, galima sugeneruoti studentų duomenis ir išbandyti programos veikimą. Vartotojas pasirenka generavimo parametrus, o programa atlieka nurodytus veiksmus.
+
+**5 nuotrauka – studentų duomenų generavimo procesas ir rezultatas.**
+
 <img width="1102" height="632" alt="image" src="https://github.com/user-attachments/assets/1367040e-de35-46fa-83aa-960d77b523d6" />
+
+### 8. Programos uždarymas
+
+Norint baigti darbą, pagrindiniame programos meniu reikia pasirinkti **8 – Išeiti iš programos**. Pasirinkus šį punktą, programa uždaroma.
+
+### 9. Programos pašalinimas
+
+Jeigu programa nebereikalinga, ją galima pašalinti per Windows nustatymus:
+
+1. Atidaryti **Settings**.
+2. Pasirinkti **Apps → Installed apps**.
+3. Sąraše rasti `Rytis-Samulevicius`.
+4. Paspausti trijų taškų meniu ir pasirinkti **Uninstall**.
+5. Patvirtinti programos pašalinimą.
+
+Programą taip pat galima pašalinti per **Control Panel → Programs and Features**.
+
+**7 nuotrauka – `Rytis-Samulevicius` programos pašalinimas iš Windows.**
 
 <img width="602" height="232" alt="image" src="https://github.com/user-attachments/assets/8042774f-44af-4a60-95b1-fbd4956f95e4" />
 
-# Studentų rezultatų apdorojimo programa
+### 10. Programos kompiliavimas
+
+Norint programą kompiliuoti savarankiškai, kompiuteryje turi būti įdiegtas C++ kompiliatorius ir CMake.
+
+Projekto kataloge vykdomos šios komandos:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+./build/programa
+```
+
+### 11. Diegimo failo sukūrimas
+
+Windows programos vykdomasis failas ir diegimo failas kuriami naudojant **GitHub Actions**. Įkėlus pakeitimus į `v3.0` šaką, automatiškai paleidžiamas `windows.yml` darbo procesas.
+
+Šis procesas:
+1. Atsisiunčia projekto kodą.
+2. Sukonfigūruoja projektą naudojant CMake.
+3. Sukompiliuoja programą `Release` režimu.
+4. Naudoja Inno Setup diegimo failui `Setup.exe` sukurti.
+5. Išsaugo sukurtus failus kaip GitHub Actions artefaktus.
+
+### 12. GitHub Release
+
+Galutinis programos diegimo failas `Setup.exe` pridedamas prie GitHub **Releases** skilties kaip `v3.0` leidimo failas. Taip vartotojai gali atsisiųsti paruoštą diegimo failą tiesiai iš projekto repozitorijos.
+
+### Naudotos technologijos
+
+- C++17
+- CMake
+- Git ir GitHub
+- GitHub Actions
+- Inno Setup
+- Windows 64-bit
+
 
 ## V0.1 – pradinė programos versija
 
