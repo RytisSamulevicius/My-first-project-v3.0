@@ -14,7 +14,7 @@ add_executable(programa
 )
 
 if(WIN32 AND MSVC)
-    target_link_options()(programa PRIVATE
+    target_link_options(programa PRIVATE
         "/MANIFESTUAC:level='requireAdministrator' uiAccess='false'"
     )
 endif()
