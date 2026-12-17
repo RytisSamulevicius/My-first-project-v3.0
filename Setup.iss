@@ -19,6 +19,9 @@ UninstallDisplayName=Rytis-Samulevicius
 [Files]
 Source: "build\Release\programa.exe"; DestDir: "{app}"; Flags: ignoreversion
 
+[Dirs]
+Name: "{app}"; Permissions: users-modify
+
 [Icons]
 Name: "{autodesktop}\Rytis-Samulevicius"; Filename: "{app}\programa.exe"; WorkingDir: "{app}"
 Name: "{group}\Rytis-Samulevicius"; Filename: "{app}\programa.exe"; WorkingDir: "{app}"
