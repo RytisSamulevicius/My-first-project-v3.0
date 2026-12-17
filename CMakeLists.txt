@@ -13,6 +13,8 @@ add_executable(programa
     zmogus.cpp
 )
 
-if(WIN32)
-    target_sources(programa PRIVATE programa.rc)
+if(WIN32 AND MSVC)
+    target_link_options()(programa PRIVATE
+        "/MANIFESTUAC:level='requireAdministrator' uiAccess='false'"
+    )
 endif()
